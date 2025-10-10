@@ -2,8 +2,16 @@
 
 **Course:** Digital Business Analytics (DS-464)  
 **Instructor:** Sir Hafiz Syed Muhammad Muslim  
-**Team BW:**  
-Muhammad Arsal (2022350) • Ahmed Musharaf (2022067) • Saaim Ali Khan (2022519) • Manal Ahsan (2022279) • Amaan Zahir Sadiq (2022902)
+**Team Name:** Team BW  
+
+| Name | Reg# |
+|------|------|
+| Muhammad Arsal | 2022350 |
+| Ahmed Musharaf | 2022067 |
+| Saaim Ali Khan | 2022519 |
+| Manal Ahsan | 2022279 |
+| Amaan Zahir Sadiq | 2022902 |
+
 
 ---
 
