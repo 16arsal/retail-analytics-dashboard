@@ -1,14 +1,3 @@
-
-#!/usr/bin/env python3
-"""
-pipeline_sqlite.py — ETL to SQLite (no Postgres needed).
-
-Usage:
-  python pipeline_sqlite.py --sales data/superstore_sales.csv --products data/superstore_products.json --db retail.sqlite
-
-Creates tables: fact_sales, dim_product, dim_customer, dim_date
-Creates views : v_daily_revenue, v_sales_by_category, v_top5_customers
-"""
 import argparse, sqlite3
 import pandas as pd
 from pathlib import Path
@@ -29,22 +18,18 @@ def load_sources(sales_path, products_path):
     return sales, products
 
 def clean_and_transform(sales_df, products_df):
-    # interpolate numeric cols
     for col in ["unit_price","quantity"]:
         if col in sales_df.columns:
             sales_df[col] = sales_df[col].interpolate(method="linear", limit_direction="both")
             sales_df[col] = sales_df[col].fillna(sales_df[col].median())
-    # compute line_item_total with discount if present
     subtotal = sales_df["unit_price"] * sales_df["quantity"]
     if "discount" in sales_df.columns:
         sales_df["line_item_total"] = subtotal * (1 - sales_df["discount"].fillna(0))
     else:
         sales_df["line_item_total"] = subtotal
 
-    # join for category
     sales_enriched = sales_df.merge(products_df, on="product_id", how="left")
 
-    # dims
     dim_product = products_df[["product_id","product_name","category"]].drop_duplicates().rename(columns={"product_id":"product_key"})
     dim_customer = sales_enriched[["customer_id","customer_name"]].drop_duplicates().rename(columns={"customer_id":"customer_key"})
     d = pd.to_datetime(sales_enriched["order_date"]).dt.normalize()
@@ -56,7 +41,6 @@ def clean_and_transform(sales_df, products_df):
     dim_date["day"] = dim_date["date"].dt.day
     dim_date["weekday_name"] = dim_date["date"].dt.day_name()
 
-    # fact
     fact_cols = ["order_id","order_date","customer_id","product_id","unit_price","quantity","line_item_total"]
     fact_sales = sales_enriched[fact_cols].copy()
     fact_sales["date_key"] = pd.to_datetime(fact_sales["order_date"]).dt.strftime("%Y%m%d").astype(int)
@@ -64,13 +48,11 @@ def clean_and_transform(sales_df, products_df):
     return fact_sales, dim_product, dim_customer, dim_date
 
 def load_sqlite(fact, dprod, dcust, ddate, db_path):
-    # write tables using sqlite3 + pandas
     with sqlite3.connect(db_path) as conn:
         fact.to_sql("fact_sales", conn, if_exists="replace", index=False)
         dprod.to_sql("dim_product", conn, if_exists="replace", index=False)
         dcust.to_sql("dim_customer", conn, if_exists="replace", index=False)
         ddate.to_sql("dim_date", conn, if_exists="replace", index=False)
-        # create indexes and views (SQLite syntax)
         conn.executescript("""
         CREATE INDEX IF NOT EXISTS idx_fact_sales_date_key ON fact_sales(date_key);
         CREATE INDEX IF NOT EXISTS idx_fact_sales_customer_key ON fact_sales(customer_key);

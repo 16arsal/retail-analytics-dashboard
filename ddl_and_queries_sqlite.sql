@@ -1,11 +1,7 @@
-
--- Drop existing tables (if re-running)
 DROP TABLE IF EXISTS dim_product;
 DROP TABLE IF EXISTS dim_customer;
 DROP TABLE IF EXISTS dim_date;
 DROP TABLE IF EXISTS fact_sales;
-
--- =============== TABLES =========================
 
 CREATE TABLE dim_product (
   product_key      INTEGER PRIMARY KEY,
@@ -39,8 +35,6 @@ CREATE TABLE fact_sales (
   line_item_total  REAL
 );
 
--- =============== INDEXES ========================
-
 CREATE INDEX IF NOT EXISTS idx_fact_sales_date_key
   ON fact_sales(date_key);
 
@@ -50,9 +44,6 @@ CREATE INDEX IF NOT EXISTS idx_fact_sales_customer_key
 CREATE INDEX IF NOT EXISTS idx_fact_sales_product_key
   ON fact_sales(product_key);
 
--- =============== ANALYTICAL VIEWS ===============
-
--- Daily Revenue Trend
 DROP VIEW IF EXISTS v_daily_revenue;
 CREATE VIEW v_daily_revenue AS
 SELECT 
@@ -62,7 +53,6 @@ FROM fact_sales
 GROUP BY date(order_date)
 ORDER BY date(order_date);
 
--- Sales by Category
 DROP VIEW IF EXISTS v_sales_by_category;
 CREATE VIEW v_sales_by_category AS
 SELECT 
@@ -74,7 +64,6 @@ JOIN dim_product p ON f.product_key = p.product_key
 GROUP BY date(f.order_date), p.category
 ORDER BY date(f.order_date), p.category;
 
--- Top 5 Customers by Spend
 DROP VIEW IF EXISTS v_top5_customers;
 CREATE VIEW v_top5_customers AS
 SELECT 
@@ -86,7 +75,3 @@ JOIN dim_customer c ON f.customer_key = c.customer_key
 GROUP BY c.customer_key, c.customer_name
 ORDER BY total_spend DESC
 LIMIT 5;
-
--- ===============================================
---  End of Script
--- ===============================================
