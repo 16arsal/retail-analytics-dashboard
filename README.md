@@ -2,8 +2,16 @@
 
 **Course:** Digital Business Analytics (DS-464)  
 **Instructor:** Sir Hafiz Syed Muhammad Muslim  
-**Team BW:**  
-Muhammad Arsal (2022350) • Ahmed Musharaf (2022067) • Saaim Ali Khan (2022519) • Manal Ahsan (2022279) • Amaan Zahir Sadiq (2022902)
+
+## Team
+
+| Name | Registration # |
+|------|-----------------|
+| Muhammad Arsal | 2022350 |
+| Ahmed Musharaf | 2022067 |
+| Saaim Ali Khan | 2022519 |
+| Manal Ahsan | 2022279 |
+| Amaan Zahir Sadiq | 2022902 |
 
 ---
 
@@ -30,6 +38,7 @@ When prompted, enter `retail.sqlite` as the database path.
 
 ## Data Model
 **Fact:** `fact_sales (order_id, order_date, unit_price, quantity, line_item_total, date_key, customer_key, product_key)`  
+
 **Dimensions:**  
 - `dim_product (product_key, product_name, category)`  
 - `dim_customer (customer_key, customer_name)`  
