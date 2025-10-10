@@ -1,11 +1,3 @@
--- ===============================================
---  Retail Superstore Pipeline — SQLite SQL Schema
---  Author: Muhammad Arsal
---  Description:
---    This SQL script defines the schema, indexes, and
---    analytical views used by the ETL (pipeline_sqlite.py).
---    Compatible with SQLite 3. No external extensions needed.
--- ===============================================
 
 -- Drop existing tables (if re-running)
 DROP TABLE IF EXISTS dim_product;
