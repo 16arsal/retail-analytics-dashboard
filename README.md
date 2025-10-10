@@ -1,92 +1,100 @@
-# Retail Data Pipeline and Analytics Dashboard# Retail Data Pipeline and Analytics Dashboard# Class Activity 5: Setting up a Data Pipeline from Scratch
+# Retail Data Pipeline and Analytics Dashboard# Class Activity 5: Setting up a Data Pipeline from Scratch# Retail Data Pipeline and Analytics Dashboard# Retail Data Pipeline and Analytics Dashboard# Class Activity 5: Setting up a Data Pipeline from Scratch
 
 
 
-**Course:** Digital Business Analytics (DS-464)  **Course:** Digital Business Analytics (DS-464)  
+**Course:** Digital Business Analytics (DS-464)  
+
+**Team:** Team BW | **Instructor:** Sir Hafiz Syed Muhammad Muslim
+
+**Course:** Digital Business Analytics (DS-464)  
+
+**Members:** Muhammad Arsal (2022350), Ahmed Musharaf (2022067), Saaim Ali Khan (2022519), Manal Ahsan (2022279), Amaan Zahir Sadiq (2022902)
 
 **Instructor:** Sir Hafiz Syed Muhammad Muslim  
 
-**Team:** Team BW  **Course:** Digital Business Analytics (DS-464)  **Instructor:** Sir Hafiz Syed Muhammad Muslim  
+---
+
+**Team Name:** Team BW  **Course:** Digital Business Analytics (DS-464)  **Course:** Digital Business Analytics (DS-464)  
+
+## Overview
 
 
 
-## Team Members**Instructor:** Sir Hafiz Syed Muhammad Muslim  **Team Name:** Team BW  
+End-to-end ETL pipeline that extracts retail sales data from CSV/JSON sources, transforms it into a star schema data warehouse (SQLite), and visualizes insights through an interactive Streamlit dashboard.
+
+## Team Members**Instructor:** Sir Hafiz Syed Muhammad Muslim  
+
+**Tech Stack:** Python, Pandas, SQLite, Streamlit, Altair
 
 
-
-| Name | Registration Number |**Team Name:** Team BW  
-
-|------|---------------------|
-
-| Muhammad Arsal | 2022350 || Name | Reg# |
-
-| Ahmed Musharaf | 2022067 |
-
-| Saaim Ali Khan | 2022519 |## Team Members|------|------|
-
-| Manal Ahsan | 2022279 |
-
-| Amaan Zahir Sadiq | 2022902 || Muhammad Arsal | 2022350 |
-
-
-
----| Name | Registration Number || Ahmed Musharaf | 2022067 |
-
-
-
-## Overview|------|---------------------|| Saaim Ali Khan | 2022519 |
-
-
-
-This project implements an end-to-end ETL pipeline for retail sales analytics. Raw transaction data is extracted from CSV and JSON sources, transformed through cleaning and enrichment processes, and loaded into a SQLite data warehouse using a star schema model. An interactive Streamlit dashboard provides visualization and analysis capabilities.| Muhammad Arsal | 2022350 || Manal Ahsan | 2022279 |
-
-
-
-**Technology Stack:**| Ahmed Musharaf | 2022067 || Amaan Zahir Sadiq | 2022902 |
-
-- Python 3.x with Pandas for data processing
-
-- SQLite for data storage| Saaim Ali Khan | 2022519 |
-
-- Streamlit and Altair for web-based visualization
-
-| Manal Ahsan | 2022279 |---
 
 ---
+
+| Name | Reg# |**Team:** Team BW  **Course:** Digital Business Analytics (DS-464)  **Instructor:** Sir Hafiz Syed Muhammad Muslim  
+
+## Quick Start
+
+|------|------|
+
+**1. Install Dependencies**
+
+```bash| Muhammad Arsal | 2022350 |
+
+python -m pip install pandas streamlit altair
+
+```| Ahmed Musharaf | 2022067 |
+
+
+
+**2. Run ETL Pipeline**| Saaim Ali Khan | 2022519 |## Team Members**Instructor:** Sir Hafiz Syed Muhammad Muslim  **Team Name:** Team BW  
+
+```bash
+
+python pipeline_sqlite.py --sales superstore_sales.csv --products superstore_products.json --db retail.sqlite| Manal Ahsan | 2022279 |
+
+```
 
 | Amaan Zahir Sadiq | 2022902 |
 
-## Data Architecture
+**3. Launch Dashboard**
 
-## Project Overview
+```bash
 
-### Star Schema Model
+streamlit run streamlit_app.py
 
----This activity demonstrates building a **complete end-to-end data pipeline** from scratch using Python, SQLite, and Streamlit.
+```---| Name | Registration Number |**Team Name:** Team BW  
 
-**Fact Table:**
-
-- `fact_sales` - Transaction records with measures (unit_price, quantity, line_item_total)
+Enter `retail.sqlite` as database path and click **Load Data**.
 
 
 
-**Dimension Tables:**## Executive SummaryThe pipeline extracts, transforms, and loads (ETL) raw retail sales data into a **star-schema model**. Analytical queries and an interactive dashboard were then created to visualize key business insights.
+---
 
-- `dim_product` - Product attributes (product_key, product_name, category)
+## Project Overview|------|---------------------|
 
-- `dim_customer` - Customer information (customer_key, customer_name)
+## Data Model
 
-- `dim_date` - Time dimension (date, date_key, year, quarter, month, day, weekday_name)
 
-This project demonstrates a complete end-to-end data pipeline implementation for retail analytics. The system extracts raw sales data from multiple sources, transforms it into a structured data warehouse model, and provides interactive visualizations through a modern web dashboard.---
 
-**Analytical Views:**
+- **Fact Table:** `fact_sales` (order transactions)
 
-- `v_daily_revenue` - Daily aggregated sales
+- **Dimensions:** `dim_product`, `dim_customer`, `dim_date`This activity demonstrates building a complete end-to-end data pipeline from scratch using Python, SQLite, and Streamlit.| Muhammad Arsal | 2022350 || Name | Reg# |
 
-- `v_sales_by_category` - Revenue by product category
+- **Views:** `v_daily_revenue`, `v_sales_by_category`, `v_top5_customers`
 
-- `v_top5_customers` - Top customers by total spendThe solution employs Python for ETL processing, SQLite for data storage, and Streamlit for the presentation layer, showcasing industry-standard practices in data engineering and business intelligence.## Components
+
+
+---
+
+The pipeline extracts, transforms, and loads (ETL) raw retail sales data into a star-schema model. Analytical queries and an interactive dashboard were then created to visualize key business insights.| Ahmed Musharaf | 2022067 |
+
+## Dashboard Features
+
+
+
+- **Metrics:** Total Revenue, Avg Daily Revenue, Days Tracked, Top Customer Spend
+
+- **Charts:** Daily Revenue Trend, Sales by Category, Top 5 Customers---| Saaim Ali Khan | 2022519 |## Team Members|------|------|
 
 
 
@@ -94,25 +102,207 @@ This project demonstrates a complete end-to-end data pipeline implementation for
 
 
 
-## Installation---| Phase | Description | Deliverables |
+## Key Insights## Components| Manal Ahsan | 2022279 |
 
 
 
-### Prerequisites|--------|--------------|--------------|
+- Technology and Furniture are top-performing categories
 
-- Python 3.7 or higher
+- Revenue peaks in mid-May (seasonal pattern)
+
+- Top customer Zain Butt: Rs. 500K+ in sales| Phase | Description | Deliverables || Amaan Zahir Sadiq | 2022902 || Muhammad Arsal | 2022350 |
+
+
+
+---|--------|--------------|--------------|
+
+
+
+## Files| **1. Extract & Transform** | Python ETL script reads CSV & JSON files, cleans data, computes totals, and merges product information. | `pipeline_sqlite.py`, `superstore_sales.csv`, `superstore_products.json` |
+
+
+
+```| **2. Load & Model** | Structured into Fact & Dimension tables and saved into SQLite DB. | `retail.sqlite`, `ddl_and_queries_sqlite.sql` |
+
+pipeline_sqlite.py          # ETL script
+
+ddl_and_queries_sqlite.sql  # Database schema| **3. Analyze & Visualize** | Streamlit dashboard connects to SQLite DB and shows interactive visuals. | `streamlit_app.py`, screenshots |---| Name | Registration Number || Ahmed Musharaf | 2022067 |
+
+streamlit_app.py            # Dashboard
+
+superstore_sales.csv        # Sales data| **4. Document & Present** | This README + screenshots and optional walkthrough video. | `README.md`, screenshots/video |
+
+superstore_products.json    # Product data
+
+retail.sqlite               # Generated database
+
+```
+
+---
+
+---
+
+## Overview|------|---------------------|| Saaim Ali Khan | 2022519 |
+
+**Team BW** | Digital Business Analytics (DS-464)
+
+## Setup Instructions
+
+
+
+### Install required packages
+
+This project implements an end-to-end ETL pipeline for retail sales analytics. Raw transaction data is extracted from CSV and JSON sources, transformed through cleaning and enrichment processes, and loaded into a SQLite data warehouse using a star schema model. An interactive Streamlit dashboard provides visualization and analysis capabilities.| Muhammad Arsal | 2022350 || Manal Ahsan | 2022279 |
+
+```bash
+
+python -m pip install pandas streamlit altair
+
+```
+
+**Technology Stack:**| Ahmed Musharaf | 2022067 || Amaan Zahir Sadiq | 2022902 |
+
+### Run ETL
+
+- Python 3.x with Pandas for data processing
+
+```bash
+
+python pipeline_sqlite.py --sales superstore_sales.csv --products superstore_products.json --db retail.sqlite- SQLite for data storage| Saaim Ali Khan | 2022519 |
+
+```
+
+- Streamlit and Altair for web-based visualization
+
+Output: `Done. SQLite DB created at: ...\retail.sqlite`
+
+| Manal Ahsan | 2022279 |---
+
+### Launch Dashboard
+
+---
+
+```bash
+
+python -m streamlit run streamlit_app.py| Amaan Zahir Sadiq | 2022902 |
+
+```
+
+## Data Architecture
+
+Enter:  
+
+```## Project Overview
+
+retail.sqlite
+
+```### Star Schema Model
+
+
+
+Then click **Load Data** to view visuals.---This activity demonstrates building a **complete end-to-end data pipeline** from scratch using Python, SQLite, and Streamlit.
+
+
+
+---**Fact Table:**
+
+
+
+## Dashboard Visuals- `fact_sales` - Transaction records with measures (unit_price, quantity, line_item_total)
+
+
+
+1. **Daily Revenue** – Line chart showing daily sales trend  
+
+2. **Sales by Category** – Bar chart comparing product categories  
+
+3. **Top 5 Customers** – Table displaying highest spenders  **Dimension Tables:**## Executive SummaryThe pipeline extracts, transforms, and loads (ETL) raw retail sales data into a **star-schema model**. Analytical queries and an interactive dashboard were then created to visualize key business insights.
+
+
+
+---- `dim_product` - Product attributes (product_key, product_name, category)
+
+
+
+## Insights- `dim_customer` - Customer information (customer_key, customer_name)
+
+
+
+- **Technology** and **Furniture** categories generate the most revenue.  - `dim_date` - Time dimension (date, date_key, year, quarter, month, day, weekday_name)
+
+- Noticeable **revenue spikes in mid-May**, suggesting seasonal demand.  
+
+- **Top customer Zain Butt** contributes over **Rs. 500K** in total sales.  This project demonstrates a complete end-to-end data pipeline implementation for retail analytics. The system extracts raw sales data from multiple sources, transforms it into a structured data warehouse model, and provides interactive visualizations through a modern web dashboard.---
+
+
+
+---**Analytical Views:**
+
+
+
+## Folder Structure- `v_daily_revenue` - Daily aggregated sales
+
+
+
+```- `v_sales_by_category` - Revenue by product category
+
+DBA/
+
+│- `v_top5_customers` - Top customers by total spendThe solution employs Python for ETL processing, SQLite for data storage, and Streamlit for the presentation layer, showcasing industry-standard practices in data engineering and business intelligence.## Components
+
+├── pipeline_sqlite.py
+
+├── ddl_and_queries_sqlite.sql
+
+├── superstore_sales.csv
+
+├── superstore_products.json---
+
+├── retail.sqlite
+
+├── streamlit_app.py
+
+├── README.md
+
+└── screenshots/## Installation---| Phase | Description | Deliverables |
+
+    ├── install.png
+
+    ├── etl_done.png
+
+    ├── retail_file.png
+
+    ├── daily_revenue.png### Prerequisites|--------|--------------|--------------|
+
+    ├── sales_by_category.png
+
+    └── top5_customers.png- Python 3.7 or higher
+
+```
 
 - pip package manager## Project Architecture| **1. Extract & Transform** | Python ETL script reads CSV & JSON files, cleans data, computes totals, and merges product information. | `pipeline_sqlite.py`, `superstore_sales.csv`, `superstore_products.json` |
 
+---
 
+
+
+## Conclusion
 
 ### Install Dependencies| **2. Load & Model** | Structured into Fact & Dimension tables and saved into SQLite DB. | `retail.sqlite`, `ddl_and_queries_sqlite.sql` |
 
+This project demonstrates an end-to-end ETL and visualization process using lightweight tools.  
+
+It showcases practical skills in **data wrangling, SQL modeling, and business analytics visualization.**
 
 
-```bash### Technology Stack| **3. Analyze & Visualize** | Streamlit dashboard connects to SQLite DB and shows interactive visuals. | `streamlit_app.py`, screenshots |
 
-python -m pip install pandas streamlit altair
+---```bash### Technology Stack| **3. Analyze & Visualize** | Streamlit dashboard connects to SQLite DB and shows interactive visuals. | `streamlit_app.py`, screenshots |
+
+
+
+**Submitted by:** Team BW — Digital Business Analytics (DS-464)  python -m pip install pandas streamlit altair
+
+**Instructor:** Sir Hafiz Syed Muhammad Muslim
 
 ```| **4. Document & Present** | This README + screenshots and optional walkthrough video. | `README.md`, screenshots/video |
 
