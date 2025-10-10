@@ -100,5 +100,5 @@ It showcases practical skills in **data wrangling, SQL modeling, and business an
 
 ---
 
-📅 **Submitted by:** *Team BW — Digital Business Analytics (DS-464)*  
-🧠 *Instructor:* Sir Hafiz Syed Muhammad Muslim  
+**Submitted by:** *Team BW — Digital Business Analytics (DS-464)*  
+*Instructor:* Sir Hafiz Syed Muhammad Muslim  
