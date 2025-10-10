@@ -16,23 +16,22 @@
 ---
 
 ## Overview
-An end-to-end ETL and analytics project for retail sales.  
-Data is extracted from CSV/JSON, transformed with Pandas, loaded into SQLite (star schema), and visualized through Streamlit.
+End-to-end ETL and analytics for retail sales: extract CSV/JSON, transform with Pandas, load to SQLite (star schema), and visualize in Streamlit.
 
 ---
 
 ## Tech Stack
-Python • Pandas • SQLite • Streamlit • Altair
+Python, Pandas, SQLite, Streamlit, Altair
 
 ---
 
 ## Quick Start
-```bash
+```powershell
 python -m pip install pandas streamlit altair
 python pipeline_sqlite.py --sales superstore_sales.csv --products superstore_products.json --db retail.sqlite
 streamlit run streamlit_app.py
 ```
-When prompted, enter `retail.sqlite` as the database path.
+In the app sidebar, set Database Path to `retail.sqlite`, then click Load Data.
 
 ---
 
@@ -44,17 +43,13 @@ When prompted, enter `retail.sqlite` as the database path.
 - `dim_customer (customer_key, customer_name)`  
 - `dim_date (date_key, date, year, month, day, weekday_name)`  
 
-**Views:**  
-`v_daily_revenue`, `v_sales_by_category`, `v_top5_customers`
+**Views:** `v_daily_revenue`, `v_sales_by_category`, `v_top5_customers`
 
 ---
 
 ## Dashboard Features
-- **KPIs:** Total Revenue • Avg Daily Revenue • Days Tracked • Top Customer Spend  
-- **Charts:**  
-  - Daily Revenue Trend (line)  
-  - Sales by Category (bar)  
-  - Top 5 Customers (table + bar)
+- KPIs: Total Revenue, Avg Daily Revenue, Days Tracked, Top Customer Spend  
+- Charts: Daily Revenue Trend (line), Sales by Category (bar), Top 5 Customers (table + bar)
 
 ---
 
@@ -76,12 +71,11 @@ C:\Users\ahmed\Downloads\DBA
 ---
 
 ## Insights
-- Technology and Furniture lead in revenue.  
-- Revenue peaks mid-May (seasonal demand).  
-- Top Customer: Zain Butt (~Rs. 500K sales).  
+- Technology and Furniture lead revenue.  
+- Mid-May revenue peak suggests seasonal demand.  
+- Top customer: Zain Butt (~Rs. 500K).
 
-**Suggestions:**  
-Focus inventory on high-performing categories • Add loyalty programs • Schedule peak-period promotions.
+Suggestions: prioritize high-performing categories, add loyalty programs, plan promotions for peak periods.
 
 ---
 
@@ -90,16 +84,16 @@ Focus inventory on high-performing categories • Add loyalty programs • Sched
 |-------|-----|
 | DB not found | Re-run ETL pipeline |
 | Import errors | `pip install pandas streamlit altair` |
-| Empty visuals | Check data in SQLite |
+| Empty visuals | Check data exists in SQLite |
 | Port in use | `streamlit run streamlit_app.py --server.port 8502` |
 
 ---
 
 ## Future Scope
-- Add filters & export options  
-- Predictive analytics (forecasting, clustering)  
-- Incremental data loading & Airflow scheduling  
-- Integration with Power BI / Tableau  
+- Filters and export options  
+- Forecasting and clustering  
+- Incremental loads and scheduling  
+- Integration with Power BI / Tableau
 
 ---
 
