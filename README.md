@@ -1,4 +1,4 @@
-# 🧩 Class Activity 5 — Setting up a Data Pipeline from Scratch
+# Class Activity 5: Setting up a Data Pipeline from Scratch
 **Course:** Digital Business Analytics (DS-464)  
 **Instructor:** Sir Hafiz Syed Muhammad Muslim  
 **Team Name:** Team BW  
@@ -13,14 +13,14 @@
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 This activity demonstrates building a **complete end-to-end data pipeline** from scratch using Python, SQLite, and Streamlit.
 
 The pipeline extracts, transforms, and loads (ETL) raw retail sales data into a **star-schema model**. Analytical queries and an interactive dashboard were then created to visualize key business insights.
 
 ---
 
-## 🧱 Components
+## Components
 
 | Phase | Description | Deliverables |
 |--------|--------------|--------------|
@@ -31,20 +31,20 @@ The pipeline extracts, transforms, and loads (ETL) raw retail sales data into a 
 
 ---
 
-## ⚙️ Setup Instructions
+## Setup Instructions
 
-### 1️⃣ Install required packages
+### Install required packages
 ```bash
 python -m pip install pandas streamlit altair
 ```
 
-### 2️⃣ Run ETL
+### Run ETL
 ```bash
 python pipeline_sqlite.py --sales superstore_sales.csv --products superstore_products.json --db retail.sqlite
 ```
-✅ Output: `Done. SQLite DB created at: ...\retail.sqlite`
+Output: `Done. SQLite DB created at: ...\retail.sqlite`
 
-### 3️⃣ Launch Dashboard
+### Launch Dashboard
 ```bash
 python -m streamlit run streamlit_app.py
 ```
@@ -56,7 +56,7 @@ Then click **Load Data** to view visuals.
 
 ---
 
-## 📊 Dashboard Visuals
+## Dashboard Visuals
 
 1. **Daily Revenue** – Line chart showing daily sales trend  
 2. **Sales by Category** – Bar chart comparing product categories  
@@ -64,7 +64,7 @@ Then click **Load Data** to view visuals.
 
 ---
 
-## 💡 Insights
+## Insights
 
 - **Technology** and **Furniture** categories generate the most revenue.  
 - Noticeable **revenue spikes in mid-May**, suggesting seasonal demand.  
@@ -72,7 +72,7 @@ Then click **Load Data** to view visuals.
 
 ---
 
-## 📁 Folder Structure
+## Folder Structure
 ```
 DBA/
 │
@@ -94,11 +94,11 @@ DBA/
 
 ---
 
-## 🏁 Conclusion
+## Conclusion
 This project demonstrates an end-to-end ETL and visualization process using lightweight tools.  
 It showcases practical skills in **data wrangling, SQL modeling, and business analytics visualization.**
 
 ---
 
-📅 **Submitted by:** *Team BW — Digital Business Analytics (DS-464)*  
-🧠 *Instructor:* Sir Hafiz Syed Muhammad Muslim  
+**Submitted by:** *Team BW — Digital Business Analytics (DS-464)*  
+*Instructor:* Sir Hafiz Syed Muhammad Muslim  
