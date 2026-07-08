@@ -132,7 +132,15 @@ Category totals from the included database:
 | Technology | Rs. 2,805,346.19 |
 | Office Supplies | Rs. 293,302.93 |
 
-The dashboard screenshots are stored in `Screenshots/` as `Picture1.png` through `Picture9.png`.
+## Dashboard Screenshots
+
+These are existing screenshots from the `Screenshots/` folder.
+
+![Retail dashboard with daily revenue chart](Screenshots/Picture8.png)
+
+![Retail dashboard sales by category and top customers](Screenshots/Picture9.png)
+
+Additional launch and cropped dashboard captures are stored as `Screenshots/Picture1.png` through `Screenshots/Picture7.png`.
 
 ## Repository Structure
 
