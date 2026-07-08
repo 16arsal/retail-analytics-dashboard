@@ -61,7 +61,7 @@ superstore_sales.csv + superstore_products.json
 Run it from the repository root:
 
 ```powershell
-python -m pip install pandas streamlit altair
+python -m pip install -r requirements.txt
 python pipeline_sqlite.py --sales superstore_sales.csv --products superstore_products.json --db retail.sqlite
 ```
 
@@ -140,6 +140,7 @@ The dashboard screenshots are stored in `Screenshots/` as `Picture1.png` through
 .
 |-- pipeline_sqlite.py
 |-- streamlit_app.py
+|-- requirements.txt
 |-- ddl_and_queries_sqlite.sql
 |-- retail.sqlite
 |-- superstore_sales.csv
@@ -156,13 +157,12 @@ The dashboard screenshots are stored in `Screenshots/` as `Picture1.png` through
 | Issue | Fix |
 | --- | --- |
 | Database file not found | Rerun `pipeline_sqlite.py` and confirm the `--db` path. |
-| Import errors | Install dependencies with `python -m pip install pandas streamlit altair`. |
+| Import errors | Install dependencies with `python -m pip install -r requirements.txt`. |
 | Empty dashboard | Make sure `retail.sqlite` contains the three views used by `streamlit_app.py`. |
 | Streamlit port is busy | Run `streamlit run streamlit_app.py --server.port 8502`. |
 
 ## Limitations
 
-- There is no `requirements.txt`; dependencies are listed in the README command instead.
 - The ETL uses full-table replacement, not incremental loading.
 - The Streamlit dashboard loads data only after the sidebar button is clicked.
 - The current model does not use the `region` field in dashboard views.
@@ -170,7 +170,6 @@ The dashboard screenshots are stored in `Screenshots/` as `Picture1.png` through
 
 ## Future Improvements
 
-- Add a `requirements.txt` file.
 - Add filters for date range, category, customer, and region.
 - Add export options for filtered dashboard tables.
 - Add incremental load support instead of replacing tables each run.
