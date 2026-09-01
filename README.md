@@ -4,6 +4,17 @@ An end-to-end retail analytics project that loads sales and product data, transf
 
 This project was prepared for Digital Business Analytics (DS-464). The repository includes the ETL script, SQLite database, dashboard app, SQL DDL/views, source data files, and dashboard screenshots.
 
+## Product case study at a glance
+
+| Dimension | Evidence |
+| --- | --- |
+| User decision | Which revenue movements, categories, and customer IDs deserve an operator's attention? |
+| Product choice | Define a small trusted metric layer in SQLite views before building dashboard visuals |
+| Implemented outcome | A reproducible path from CSV/JSON inputs to a star schema and decision-ready dashboard |
+| Important guardrail | Revenue is not profit; the dataset has no cost, return, margin, or business-target fields |
+| Data-quality learning | Two distinct customer IDs share the name `Zain Butt`, so the dashboard preserves and displays the ID instead of merging by name |
+| Next validation | Add operator interviews, date/category/region filters, metric definitions, and source-column quality checks |
+
 ## Project Purpose
 
 The goal is to turn raw retail order data into a small analytical model that can answer practical business questions:
@@ -132,6 +143,8 @@ Category totals from the included database:
 | Technology | Rs. 2,805,346.19 |
 | Office Supplies | Rs. 293,302.93 |
 
+These results describe the included dataset; they are not evidence of production business impact. Furniture leads on revenue, but the available data does not establish whether it also leads on margin, retention, or inventory efficiency.
+
 ## Dashboard Screenshots
 
 These are existing screenshots from the `Screenshots/` folder.
@@ -174,6 +187,7 @@ Additional launch and cropped dashboard captures are stored as `Screenshots/Pict
 - The ETL uses full-table replacement, not incremental loading.
 - The Streamlit dashboard loads data only after the sidebar button is clicked.
 - The current model does not use the `region` field in dashboard views.
+- Customer identity is keyed by `customer_id`. The included data contains the same display name for customer IDs `1002` and `1008`; the dashboard disambiguates them rather than assuming they are one person.
 - There are no automated tests for the pipeline or dashboard.
 
 ## Future Improvements
