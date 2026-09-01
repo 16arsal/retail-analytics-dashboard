@@ -110,7 +110,7 @@ if load_button:
         
         with col_right:
             st.subheader("Top 5 Customers")
-            st.caption("Highest spending customers by total revenue")
+            st.caption("Highest spending customer IDs by total revenue")
             
             top5_display = top5.copy()
             top5_display.columns = ['Customer ID', 'Customer Name', 'Total Spend (Rs.)']
@@ -127,11 +127,20 @@ if load_button:
                 }
             )
             
-            chart3 = alt.Chart(top5).mark_bar(color="#ff7f0e").encode(
+            top5_chart = top5.copy()
+            top5_chart["customer_label"] = (
+                top5_chart["customer_name"]
+                + " (#"
+                + top5_chart["customer_key"].astype(str)
+                + ")"
+            )
+
+            chart3 = alt.Chart(top5_chart).mark_bar(color="#ff7f0e").encode(
                 x=alt.X("total_spend:Q", title="Total Spend (Rs.)", axis=alt.Axis(format=',.0f')),
-                y=alt.Y("customer_name:N", title="Customer", sort="-x"),
+                y=alt.Y("customer_label:N", title="Customer", sort="-x"),
                 tooltip=[
                     alt.Tooltip("customer_name:N", title="Customer"),
+                    alt.Tooltip("customer_key:Q", title="Customer ID", format=".0f"),
                     alt.Tooltip("total_spend:Q", title="Total Spend", format=",.2f")
                 ]
             ).properties(height=250)
