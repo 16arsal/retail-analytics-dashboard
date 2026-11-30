@@ -1,8 +1,8 @@
-# Retail Analytics Pipeline
+# Retail analytics dashboard
 
-An end-to-end retail analytics project that loads sales and product data, transforms it with Pandas, writes a SQLite star schema, and visualizes revenue insights in a Streamlit dashboard.
+A Streamlit dashboard for exploring daily revenue, product categories and customer spending. A Python pipeline joins sales records to the product catalog and builds the SQLite tables behind the charts. This was a team project for Digital Business Analytics.
 
-This project was prepared for Digital Business Analytics (DS-464). The repository includes the ETL script, SQLite database, dashboard app, SQL DDL/views, source data files, and dashboard screenshots.
+[View the dashboard screenshots](Screenshots/) · [Inspect the pipeline](pipeline_sqlite.py) · [Explore the SQL](ddl_and_queries_sqlite.sql)
 
 ## Product case study at a glance
 
