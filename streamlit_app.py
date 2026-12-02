@@ -1,4 +1,6 @@
 import sqlite3
+from contextlib import closing
+from pathlib import Path
 import pandas as pd
 import streamlit as st
 import altair as alt
@@ -53,7 +55,8 @@ with st.sidebar:
 
 if load_button:
     try:
-        with sqlite3.connect(db) as conn:
+        database_uri = Path(db).expanduser().resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(database_uri, uri=True)) as conn:
             daily = pd.read_sql_query("SELECT * FROM v_daily_revenue", conn, parse_dates=["date"])
             bycat = pd.read_sql_query("SELECT * FROM v_sales_by_category", conn, parse_dates=["date"])
             top5 = pd.read_sql_query("SELECT * FROM v_top5_customers", conn)
